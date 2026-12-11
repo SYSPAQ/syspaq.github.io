@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYSPAQ Lab</title>
+<meta name="claude:search" content="Homepage of SYSPAQ, a university research laboratory on computer architecture, parallel systems, quantum computing and AI. Visitors read about the lab, its research areas and themes, people, news and publications, and find contact details. A formal academic design in white and deep blue with a fine line drawing of a processor and qubit lattice. A research group website.">
+<meta name="description" content="SYSPAQ (System Parallel Architecture and Quantum Computing) is a research laboratory at IIIT Sri City exploring quantum computing, parallel and high-performance computing, computer architecture, and secure intelligent systems.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal academic: a university research group's homepage, restrained and exact
+   IDEA   an institutional report cover: deep blue masthead band, white pages, ruled sections
+   PICTURE a fine line drawing on the blue band: a processor core array linked to a qubit lattice
+   COLOUR white ground, near-black ink, one deep academic blue #0f3366, a light blue-grey rule; night #0e1420
+   TYPE   Source Serif 4 for headings, Source Sans 3 for text
+   LAYOUT masthead band with name left and drawing right; sections ruled full width below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#16191f,#e8ebf0);--mute:light-dark(#4d5562,#a3acba);--blue:light-dark(#0f3366,#8db4ec);--band:#0f3366;--rule:light-dark(#d9dee6,#273246);--soft:light-dark(#f4f6f9,#141c2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:19px;line-height:1.25}
+a{color:var(--blue)}p{margin:0}
+.band{padding:clamp(28px,3.2vw,48px) max(5vw,16px)}
+#about,#people,#publications{padding-top:clamp(24px,2.6vw,36px)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 56px}
+.lede{color:var(--mute);max-width:64ch}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:12px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark svg{width:30px;height:30px;color:var(--blue)}
+.mark b{font-family:"Source Serif 4",Georgia,serif;font-size:21px}
+.mark span{font-size:14px;color:var(--mute);border-left:1px solid var(--rule);padding-left:10px}
+.links{display:flex;flex-wrap:wrap;gap:2px 22px;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a:focus-visible{border-color:var(--blue);outline:none}
+@media(max-width:700px){.mark span{display:none}.links{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="#top" aria-label="SYSPAQ home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="8" width="5" height="5" fill="currentColor"/><rect x="8" y="17" width="5" height="5" fill="currentColor"/><circle cx="19.5" cy="10.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19.5" cy="19.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="19.5" y1="13.1" x2="19.5" y2="16.9" stroke="currentColor" stroke-width="1.4"/></svg>
+    <b>SYSPAQ</b><span>IIIT Sri City</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.mast{background:var(--band);color:#fff;padding-bottom:0}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.mast .inst{font-size:15px;color:#c7d6ee}
+.mast h1{font-size:clamp(40px,5.6vw,64px);margin-top:10px;line-height:1.02}
+.mast .full{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2vw,24px);font-weight:600;margin-top:12px;color:#e3ecfa}
+.mast .tag{margin-top:18px;font-size:18px;color:#c7d6ee;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 clamp(28px,3.2vw,48px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font-weight:700;text-decoration:none;border:1px solid #fff;color:#fff}
+.btn.solid{background:#fff;color:var(--band)}
+.btn:hover,.btn:focus-visible{background:#dfe9f8;color:var(--band);outline:none}
+.fig{position:relative;min-height:340px;align-self:stretch}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 13px "Source Sans 3",sans-serif;fill:#c7d6ee}
+@media(max-width:820px){.mast .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px;margin-bottom:24px}.cta{margin-bottom:8px}}
+</style>
+<section class="band mast" id="top">
+  <div class="wrap">
+    <div>
+      <p class="inst">Department of Computer Science and Engineering, IIIT Sri City</p>
+      <h1>SYSPAQ</h1>
+      <p class="full">System Parallel Architecture and Quantum Computing</p>
+      <p class="tag">Bridging computer architecture, parallel systems, quantum computing and AI.</p>
+      <div class="cta"><a class="btn solid" href="#research">Research areas</a><a class="btn" href="#publications">Publications</a></div>
+    </div>
+    <div class="fig" aria-label="Line drawing of a processor core array connected to a lattice of qubits"><svg id="die" role="img"></svg></div>
+  </div>
+</section>
+
+<style>
+.about-t{display:grid;gap:14px;margin-top:12px}
+.blk+.blk{margin-top:clamp(28px,3vw,40px);scroll-margin-top:72px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 32px;margin-top:10px}
+.facts div{border-top:1px solid var(--rule);padding:12px 0}
+.facts b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+</style>
+<style>
+.resband{background:var(--soft)}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.area{position:relative;display:flex;align-items:center;gap:16px;padding:18px 20px;min-height:112px;background:var(--soft);border:1px solid var(--rule);cursor:default;outline:none;transition:border-color .15s}
+.area:hover,.area:focus-visible{border-color:var(--blue)}
+.area svg{flex:none;width:40px;height:40px;color:var(--blue)}
+.area h3{font-size:18px}
+.area .more{font-size:13px;color:var(--mute);margin-top:auto}
+.pop{position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);z-index:6;background:var(--bg);border:1px solid var(--blue);padding:16px 18px;box-shadow:0 12px 28px rgba(15,51,102,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.pop::before{content:"";position:absolute;top:-7px;left:28px;width:12px;height:12px;background:var(--bg);border-left:1px solid var(--blue);border-top:1px solid var(--blue);transform:rotate(45deg)}
+.area:hover .pop,.area:focus .pop,.area:focus-within .pop{opacity:1;visibility:visible;transform:none}
+.pop p{color:var(--mute);font-size:15.5px}
+.pop ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.pop li{margin:2px 0}
+.tl{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--mute)}
+.tl li{padding:6px 0;border-top:1px solid var(--rule)}
+.pop .th{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.pop .th b{display:block;font-size:15.5px;color:var(--ink)}
+.pop .th span{display:block;font-size:15px;color:var(--mute)}
+.pop .th .ref{font-size:13.5px;color:var(--blue);font-weight:600;margin-top:2px}
+@media(max-width:560px){.areas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap pn">
+  <div class="rcol">
+    <div class="blk">
+      <h2>About the lab</h2>
+      <div class="about-t">
+    <p>SYSPAQ is a research laboratory working in four long-term directions: computer architecture, parallel and high-performance systems, quantum computing, and AI.</p>
+    <p class="lede">The lab studies how computing systems should be designed as parallel hardware, quantum technologies and AI workloads grow together: from cache and memory design, to scalable and observable distributed systems, quantum-secure communication and simulation, and efficient, trustworthy AI.</p>
+    <div class="facts">
+      <div><b>Host</b>Dept. of CSE, IIIT Sri City</div>
+      <div><b>Focus</b>Architecture, systems, quantum and AI</div>
+      <div><b>Location</b>Sri City, Andhra Pradesh, India</div>
+    </div>
+  </div>
+    </div>
+    <div class="blk" id="research">
+      <h2>Research</h2><p class="lede">Four long-term directions, joined by one question: how should computing systems be built as parallel hardware, quantum devices and AI workloads come together?</p>
+      <div class="areas" id="areas"></div>
+    </div>
+  </div>
+  <aside class="ncol" id="news" aria-label="News">
+    <h2>News</h2>
+    <ul class="news" id="newsl"></ul>
+  </aside>
+</div></section>
+
+<style>
+.pn{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.rcol .lede{margin-top:10px}
+.ncol{display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--rule);border-top:3px solid var(--blue);padding:18px 22px}
+.ncol .news{flex:1 1 0;min-height:0;overflow-y:auto}
+.ncol h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+@media(min-width:901px){.ncol{contain:size;min-height:320px;align-self:stretch}}
+@media(max-width:900px){.ncol .news{max-height:420px}}
+@media(max-width:900px){.pn{grid-template-columns:minmax(0,1fr)}}
+.grp{font-size:15px;font-weight:700;color:var(--mute);margin:30px 0 14px}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px 32px}
+.who{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;padding-top:16px;border-top:1px solid var(--rule)}
+.who .av{width:64px;height:64px;border-radius:50%;background:var(--bg);border:1px solid var(--rule);display:grid;place-items:center;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;color:var(--blue)}
+.who .r{color:var(--mute);font-size:15px;margin-top:2px}
+.who a{text-decoration:none}.who a:hover{text-decoration:underline}
+</style>
+<section class="band resband" id="people"><div class="wrap">
+  <div class="head"><h2>People</h2><p class="lede">Faculty, research scholars and students of the Department of Computer Science and Engineering, IIIT Sri City.</p></div>
+  <div id="ppl"></div>
+</div></section>
+
+<style>
+.pubband{background:var(--bg)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.filt button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.filt button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pubs{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--rule)}
+.pubs li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.pubs .y{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.pubs .ti{font-weight:700}
+.pubs .au{font-size:15.5px}
+.pubs .ve{color:var(--mute);font-size:15.5px;font-style:italic}
+.pubs .tp{font-style:normal;font-size:13px;font-weight:700;border:1px solid var(--rule);padding:0 7px;margin-right:8px;white-space:nowrap;color:var(--mute)}
+.pubs .aw{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);margin-left:6px;white-space:nowrap}
+@media(max-width:560px){.pubs li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band pubband" id="publications"><div class="wrap">
+  <div class="head"><h2>Publications</h2><p class="lede">Peer-reviewed publications, book chapters and patents from the lab and its members, spanning quantum-secure communication, cache and memory systems, distributed systems, and medical AI. Linked names under People open that member's homepage.</p></div>
+  <div class="filt" role="group" aria-label="Filter publications" id="filt"></div>
+  <ul class="pubs" id="pubs"></ul>
+</div></section>
+
+<style>
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.news li:last-child{border-bottom:0}
+.news .d{font-weight:700;color:var(--blue);font-size:14px;white-space:nowrap}
+</style>
+
+<style>
+.contact{background:var(--band);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px 48px}
+.contact h2{color:#fff}
+.contact p{color:#c7d6ee;margin-top:12px}
+.contact b{display:block;color:#fff;margin-bottom:6px}
+.contact a{color:#fff}
+.contact .end{grid-column:1/-1;border-top:1px solid #33548a;padding-top:18px;font-size:14px;color:#a9bfe0;margin:0}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <p>Prospective Ph.D. and M.Tech students, project students and collaborators from academia and industry are welcome to get in touch.</p>
+  </div>
+  <div><b>Address</b><p style="margin-top:0">SYSPAQ Lab<br>Department of Computer Science and Engineering<br>Indian Institute of Information Technology Sri City<br>Chittoor District, Andhra Pradesh, India</p></div>
+  <div><b>Email</b><p style="margin-top:0"><a href="mailto:syspaq2026@gmail.com">syspaq2026@gmail.com</a></p></div>
+  <p class="end">© 2026 SYSPAQ Lab, IIIT Sri City. All rights reserved.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st='fill="none" stroke="currentColor" stroke-width="2"';
+const glyph={
+ q:`<circle cx="24" cy="24" r="18" ${st}/><ellipse cx="24" cy="24" rx="18" ry="6" ${st} stroke-width="1.3"/><line x1="24" y1="24" x2="34" y2="11" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="11" r="3" fill="currentColor"/>`,
+ p:[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${5+c*14}" y="${5+r*14}" width="10" height="10" ${r==1&&c==1?'fill="currentColor"':st}/>`).join('')).join(''),
+ a:`<rect x="5" y="5" width="38" height="38" ${st}/><rect x="11" y="11" width="12" height="26" fill="currentColor"/><rect x="27" y="11" width="10" height="10" ${st}/><rect x="27" y="27" width="10" height="10" ${st}/>`,
+ i:`<circle cx="10" cy="14" r="4" ${st}/><circle cx="10" cy="34" r="4" ${st}/><circle cx="38" cy="24" r="4.5" fill="currentColor"/><circle cx="24" cy="10" r="3.5" ${st}/><circle cx="24" cy="24" r="3.5" ${st}/><circle cx="24" cy="38" r="3.5" ${st}/><path d="M14 14 L20.5 10.5 M14 14 L20.5 23 M14 34 L20.5 25 M14 34 L20.5 37.5 M27.5 10 L33.8 22 M27.5 24 L33.5 24 M27.5 38 L33.8 26" stroke="currentColor" stroke-width="1.6"/>`
+};
+const areas=[
+ {g:'a',t:'Computer architecture',d:'Processor, cache and memory design for emerging workloads.',th:[
+  {t:'Cache replacement and memory hierarchy',d:'Weighted victim-cache and last-level cache replacement policies, and size-aware enhancements to SIEVE eviction.',r:'IEEE HiPCW 2024 · ICCCNT 2025 · HiPC SRS 2026'}]},
+ {g:'p',t:'Parallel and distributed systems',d:'Scalable, observable and dependable systems across HPC, edge and cloud.',th:[
+  {t:'Observability for quantum-secure V2X',d:'Cross-layer, multi-telemetry observability and self-healing across edge and cloud.',r:'IEEE IPDPSW 2026 · IEEE HiPC 2026'},
+  {t:'Ledger-based intelligent transport',d:'Automated toll collection using a directed acyclic graph based ledger.',r:'Indian patent application, 2026'}]},
+ {g:'q',t:'Quantum computing',d:'Quantum communication, quantum-secure networks and the simulation of quantum circuits.',th:[
+  {t:'Quantum-safe vehicular communication',d:'Secure vehicle-to-everything communication built on controlled alternate quantum walks.',r:'Quantum Information Processing, 2026'},
+  {t:'Scalable quantum simulation',d:'OpenMP acceleration of noise-error calculation in hardware-efficient ansatz circuits.',r:'SCI 2025'},
+  {t:'Quantum key distribution',d:'Principles and practice of QKD and secure communication in the quantum era.',r:'CRC Press chapter, 2025'}]},
+ {g:'i',t:'AI and LLM systems',d:'Efficient and trustworthy AI, from serving large language models to checking what models rely on.',th:[
+  {t:'Efficient LLM inference',d:'Fast, efficient large language model inference on parallel and high-performance hardware.',r:'Ongoing work'},
+  {t:'Trustworthy medical AI',d:'Checking whether multi-image medical vision-language models ground answers in the right visual evidence.',r:'MICCAI 2026'}]}
+];
+$('areas').innerHTML=areas.map((a,i)=>`<article class="area" tabindex="0" aria-describedby="ar-${i}"><svg viewBox="0 0 48 48" aria-hidden="true">${glyph[a.g]}</svg><h3>${esc(a.t)}</h3><div class="pop" role="tooltip" id="ar-${i}"><p>${esc(a.d)}</p>${a.th.map(x=>`<div class="th"><b>${esc(x.t)}</b><span>${esc(x.d)}</span><span class="ref">${esc(x.r)}</span></div>`).join('')}</div></article>`).join('');
+
+
+const ppl=[
+ {g:'Faculty',m:[
+  {n:'Dr. Bheemappa Halavar',r:'Assistant Professor, Computer Science and Engineering',u:'https://bheemhh.github.io/'}]},
+ {g:'Research scholars',m:[
+  {n:'Rohit Bantupalli',r:'Ph.D. Scholar, Computer Science and Engineering',u:'https://rohitbantupalli15.github.io/'}]},
+ {g:'Honors students',m:[
+  {n:'Chidwipak K',r:'B.Tech Honors Student'},
+  {n:'Meghana K',r:'B.Tech Honors Student'},
+  {n:'Sahasra Muttadi',r:'B.Tech Honors Student'}]},
+ {g:'B.Tech students',m:[
+  {n:'Lokesh',r:'B.Tech Student'},
+  {n:'Aditya Deshmukh',r:'B.Tech Student'},
+  {n:'Snehith Ganga',r:'B.Tech Student'}]}
+];
+const ini=n=>n.replace(/^Dr\.\s*/,'').split(/\s+/).map(w=>w[0]).slice(0,2).join('');
+$('ppl').innerHTML=`<div class="ppl" style="margin-top:20px">${ppl.flatMap(g=>g.m).map(m=>`<div class="who"><div class="av" aria-hidden="true">${esc(ini(m.n))}</div><div><h3>${m.u?`<a href="${esc(m.u)}">${esc(m.n)}</a>`:esc(m.n)}</h3><p class="r">${esc(m.r)}</p></div></div>`).join('')}</div>`;
+
+const A='R. Bantupalli, B. Halavar, K. Sutradhar', B='R. Bantupalli, K. Sutradhar, B. Halavar';
+const pubs=[
+ {y:2026,c:'Journal',t:'QSVeCom: Quantum Safe Vehicular Communication using Controlled Alternate Quantum Walks',a:A,v:'Quantum Information Processing, vol. 25, no. 7, art. 234, June 2026'},
+ {y:2026,c:'Conference',t:'Scalable Multi Telemetry Cross Layer Observability for Quantum Secure V2X Networks',a:B,v:'IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC), Bengaluru, India, December 2026',aw:'Best Paper Award nominee'},
+ {y:2026,c:'Conference',t:'Observability and Self-Healing of Quantum Secure V2X Communication in Edge-Cloud Systems',a:B,v:'IEEE IPDPS Workshops (IPDPSW), Intel4EC, New Orleans, USA, pp. 514–517, May 2026'},
+ {y:2026,c:'Book chapter',t:'Hardware Implementations of Post-Quantum Cryptography: FPGA, ASIC, and Accelerators',a:A,v:'Springer edited volume, accepted Aug 2026 (in press)'},
+ {y:2026,c:'Conference',t:'MC-SIEVE: A Lightweight Size-Aware Enhancement to SIEVE',a:'S. Ganga, B. Halavar',v:'HiPC 2026 Student Research Symposium (SRS), Bengaluru, India, December 2026'},
+ {y:2026,c:'Conference',t:'Right Answer, Wrong Evidence: Revealing Visual Confabulation in Multi-Image Medical VLMs with the Evidence Attribution Score',a:'C. Kuppan, B. Halavar',v:'International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI), October 2026'},
+ {y:2026,c:'Patent',t:'Automated Toll Collection System Using Directed Acyclic Graph-Based Ledger and Related Methods',a:A,v:'Indian patent application, published June 2026'},
+ {y:2025,c:'Conference',t:'Accelerating Noise Error Calculation in Hardware Efficient Ansatz Circuits with OpenMP for Scalable Quantum Simulation',a:B,v:'Supercomputing India (SCI), Bengaluru, pp. 1–7, December 2025'},
+ {y:2025,c:'Book chapter',t:'Quantum Key Distribution and Secure Communication in the Quantum Era',a:B,v:'In Quantum Algorithms for Enhancing Cybersecurity in Computational Intelligence in Healthcare, CRC Press, pp. 67–85, September 2025'},
+ {y:2025,c:'Conference',t:'Performance Analysis of Last Level Cache Replacement Policies Using ChampSim',a:'T. Ashan, H. D. Kallinatha, B. Talawar, B. Halavar',v:'International Conference on Computing, Communication and Networking Technologies (ICCCNT), 2025'},
+ {y:2024,c:'Conference',t:'Performance Analysis of Weighted Victim Cache Replacement Policy',a:'K. Patel, V. Yadav, U. Karra, B. Halavar',v:'IEEE HiPC Workshops (HiPCW), pp. 149–150, December 2024'}
+];
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const when=p=>{const m=p.v.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}/);return p.y*100+(m?MON.indexOf(m[1].toLowerCase())+1:0);};
+pubs.sort((a,b)=>when(b)-when(a));
+const cats=['All','Journal','Conference','Book chapter','Patent'];
+let cur='All';
+const idOf=c=>'f-'+c.toLowerCase().replace(/\s+/g,'-');
+const drawPubs=()=>{
+  $('filt').innerHTML=cats.map(c=>`<button type="button" id="${idOf(c)}" aria-pressed="${c===cur}" data-c="${c}">${c} (${c==='All'?pubs.length:pubs.filter(p=>p.c===c).length})</button>`).join('');
+  $('pubs').innerHTML=pubs.filter(p=>cur==='All'||p.c===cur).map(p=>`<li><span class="y">${p.y}</span><div><div class="ti">${esc(p.t)}</div><div class="au">${esc(p.a)}</div><div class="ve"><span class="tp">${esc(p.c)}</span>${esc(p.v)}${p.aw?`<span class="aw">${esc(p.aw)}</span>`:''}</div></div></li>`).join('');
+};
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawPubs();const f=$(idOf(cur));if(f)f.focus();});
+drawPubs();
+
+const news=[
+ {d:'Dec 2026',t:'Presenting our paper on cross-layer observability for quantum-secure V2X networks at IEEE HiPC 2026 in Bengaluru, where it is one of six Best Paper Award nominees.'},
+ {d:'Nov 2026',t:'Snehith Ganga’s paper MC-SIEVE, a lightweight size-aware enhancement to the SIEVE cache eviction algorithm, accepted at the HiPC 2026 Student Research Symposium.'},
+ {d:'Oct 2026',t:'Chidwipak Kuppan presented our paper on visual confabulation in multi-image medical vision-language models, with Dr. Bheemappa Halavar, at MICCAI 2026.'},
+ {d:'Oct 2026',t:'HiPC 2026 paper accepted (59 of 234 submissions) and nominated for the Best Paper Award.'},
+ {d:'Aug 2026',t:'Book chapter on hardware implementations of post-quantum cryptography accepted by Springer.'},
+ {d:'Jun 2026',t:'QSVeCom, on quantum-safe vehicular communication using controlled alternate quantum walks, published in Quantum Information Processing.'},
+ {d:'Jun 2026',t:'Indian patent application on DAG-ledger based automated toll collection published.'},
+ {d:'May 2026',t:'Work on self-healing quantum-secure V2X communication presented at the Intel4EC workshop, IEEE IPDPS 2026, New Orleans, USA.'},
+ {d:'Dec 2025',t:'OpenMP-accelerated quantum simulation presented at Supercomputing India 2025, Bengaluru.'},
+ {d:'Sep 2025',t:'Book chapter on quantum key distribution published by CRC Press.'}
+];
+$('newsl').innerHTML=news.map(n=>`<li><span class="d">${esc(n.d)}</span><span>${esc(n.t)}</span></li>`).join('');
+
+/* masthead drawing: core array (left) linked by a bus to a qubit lattice (right) */
+const s=$('die');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight; if(!W||!H)return;
+  const L='#c7d6ee', top=34, bot=24, h=H-top-bot, gap=W*.1;
+  const cw=(W-gap)*.42, qx=cw+gap, qw=W-qx;
+  let o='';
+  const cols=4, rows=4, g=6, tw=(cw-g*(cols-1))/cols, th=(h-g*(rows-1))/rows;
+  o+=`<text x="0" y="${top-14}">Parallel cores</text><text x="${qx}" y="${top-14}">Qubit lattice</text>`;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=c*(tw+g),y=top+r*(th+g);
+    o+=`<rect x="${x+.5}" y="${y+.5}" width="${tw-1}" height="${th-1}" fill="${(r+c)%3?'none':'rgba(199,214,238,.18)'}" stroke="${L}" stroke-width="1.2"/><line x1="${x+tw*.2}" x2="${x+tw*.8}" y1="${y+th*.35}" y2="${y+th*.35}" stroke="${L}" stroke-width="1" opacity=".6"/>`;}
+  const qc=4,qr=4,sx=qw/qc,sy=h/qr,R=Math.min(sx,sy)*.18;
+  const P=(r,c)=>[qx+sx*(c+.5),top+sy*(r+.5)];
+  for(let r=0;r<qr;r++)for(let c=0;c<qc;c++){const [x,y]=P(r,c);
+    if(c<qc-1)o+=`<line x1="${x+R}" y1="${y}" x2="${P(r,c+1)[0]-R}" y2="${y}" stroke="${L}" stroke-width="1.2"/>`;
+    if(r<qr-1)o+=`<line x1="${x}" y1="${y+R}" x2="${x}" y2="${P(r+1,c)[1]-R}" stroke="${L}" stroke-width="1.2"/>`;
+    o+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${r==1&&c==2?'#fff':'none'}" stroke="${L}" stroke-width="1.4"/>`;}
+  for(let r=0;r<rows;r++){const y=top+r*(th+g)+th/2, [qx0,qy]=P(r,0);
+    const d=`M${cw} ${y} H${cw+gap*.5} V${qy} H${qx0-R}`;
+    o+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>`;
+    o+=`<circle r="3.5" fill="#fff" opacity="0"><animateMotion dur="2.4s" begin="${(r*0.6).toFixed(1)}s" repeatCount="indefinite" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="2.4s" begin="${(r*0.6).toFixed(1)}s" repeatCount="indefinite"/></circle>`;}
+  /* qubits glow in turn as signals arrive */
+  for(let r=0;r<qr;r++)for(let c=0;c<qc;c++){const [x,y]=P(r,c);
+    o+=`<circle cx="${x}" cy="${y}" r="${R*.55}" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="2.4s" begin="${(((r*qc+c)*0.37)%2.4).toFixed(2)}s" repeatCount="indefinite"/></circle>`;}
+  s.innerHTML=o;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)s.querySelectorAll('animate,animateMotion').forEach(a=>a.remove());
+};
+const ro=new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>
