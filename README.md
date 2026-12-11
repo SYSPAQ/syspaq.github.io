@@ -2,6 +2,8 @@
 
 Website of SYSPAQ (System Parallel Architecture and Quantum Computing), Department of Computer Science and Engineering, IIIT Sri City.
 
+Live at https://syspaq.github.io
+
 ## Files
 
 - `index.html`: the whole site (HTML, CSS and JavaScript in one file)
@@ -20,16 +22,21 @@ All lists are plain JavaScript arrays near the bottom of `index.html`:
 
 | What | Array |
 |---|---|
-| Research areas | `areas` |
-| Research themes | `themes` |
+| Research areas and their themes | `areas` (each area has a list `th` of themes: title `t`, description `d`, papers `r`) |
 | People | `ppl` (name `n`, role `r`, optional homepage link `u`) |
 | Publications | `pubs` (year `y`, type `c`, title `t`, authors `a`, venue `v`, optional award `aw`) |
-| News | `news` (date `d`, text `t`) |
+| News | `news` (date `d`, text `t`), newest first |
 
 Publications sort themselves newest first using the year and any month written in the venue text (for example "June 2026").
 
-## Publish on GitHub Pages
+## Updating the live site
 
-1. Create a repository (for example `syspaq`) and upload these files to its root.
-2. In the repository, open Settings, then Pages, and set the source to the `main` branch, root folder.
-3. The site appears at `https://<username>.github.io/syspaq/`.
+GitHub Pages serves the `main` branch of this repository. After editing, run:
+
+```bash
+git add .
+git commit -m "Update site"
+git push
+```
+
+The live site updates within a minute or two.

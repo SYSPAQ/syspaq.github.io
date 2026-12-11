@@ -96,13 +96,13 @@ a{color:var(--blue)}p{margin:0}
 </style>
 <style>
 .resband{background:var(--soft)}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
-.area{position:relative;display:flex;align-items:center;gap:16px;padding:18px 20px;min-height:112px;background:var(--soft);border:1px solid var(--rule);cursor:default;outline:none;transition:border-color .15s}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.area{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:20px;min-height:150px;background:var(--soft);border:1px solid var(--rule);cursor:default;outline:none;transition:border-color .15s}
 .area:hover,.area:focus-visible{border-color:var(--blue)}
 .area svg{flex:none;width:40px;height:40px;color:var(--blue)}
 .area h3{font-size:18px}
 .area .more{font-size:13px;color:var(--mute);margin-top:auto}
-.pop{position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);z-index:6;background:var(--bg);border:1px solid var(--blue);padding:16px 18px;box-shadow:0 12px 28px rgba(15,51,102,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.pop{position:absolute;left:-1px;width:max(calc(100% + 2px),320px);top:calc(100% + 8px);z-index:6;background:var(--bg);border:1px solid var(--blue);padding:16px 18px;box-shadow:0 12px 28px rgba(15,51,102,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
 .pop::before{content:"";position:absolute;top:-7px;left:28px;width:12px;height:12px;background:var(--bg);border-left:1px solid var(--blue);border-top:1px solid var(--blue);transform:rotate(45deg)}
 .area:hover .pop,.area:focus .pop,.area:focus-within .pop{opacity:1;visibility:visible;transform:none}
 .pop p{color:var(--mute);font-size:15.5px}
@@ -114,24 +114,26 @@ a{color:var(--blue)}p{margin:0}
 .pop .th b{display:block;font-size:15.5px;color:var(--ink)}
 .pop .th span{display:block;font-size:15px;color:var(--mute)}
 .pop .th .ref{font-size:13.5px;color:var(--blue);font-weight:600;margin-top:2px}
-@media(max-width:560px){.areas{grid-template-columns:minmax(0,1fr)}}
+.area:last-child .pop{left:auto;right:-1px}
+.area:last-child .pop::before{left:auto;right:28px}
+@media(max-width:560px){.areas{grid-template-columns:minmax(0,1fr)}.pop{width:calc(100% + 2px)}}
 </style>
 <section class="band" id="about"><div class="wrap pn">
   <div class="rcol">
     <div class="blk">
       <h2>About the lab</h2>
       <div class="about-t">
-    <p>SYSPAQ is a research laboratory working in four long-term directions: computer architecture, parallel and high-performance systems, quantum computing, and AI.</p>
+    <p>SYSPAQ is a research laboratory working in three long-term directions: systems and parallel architecture, quantum computing and communication, and AI.</p>
     <p class="lede">The lab studies how computing systems should be designed as parallel hardware, quantum technologies and AI workloads grow together: from cache and memory design, to scalable and observable distributed systems, quantum-secure communication and simulation, and efficient, trustworthy AI.</p>
     <div class="facts">
       <div><b>Host</b>Dept. of CSE, IIIT Sri City</div>
-      <div><b>Focus</b>Architecture, systems, quantum and AI</div>
+      <div><b>Focus</b>Parallel architecture, quantum and AI</div>
       <div><b>Location</b>Sri City, Andhra Pradesh, India</div>
     </div>
   </div>
     </div>
     <div class="blk" id="research">
-      <h2>Research</h2><p class="lede">Four long-term directions, joined by one question: how should computing systems be built as parallel hardware, quantum devices and AI workloads come together?</p>
+      <h2>Research</h2><p class="lede">Three long-term directions, joined by one question: how should computing systems be built as parallel hardware, quantum devices and AI workloads come together?</p>
       <div class="areas" id="areas"></div>
     </div>
   </div>
@@ -179,7 +181,7 @@ a{color:var(--blue)}p{margin:0}
 @media(max-width:560px){.pubs li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <section class="band pubband" id="publications"><div class="wrap">
-  <div class="head"><h2>Publications</h2><p class="lede">Peer-reviewed publications, book chapters and patents from the lab and its members, spanning quantum-secure communication, cache and memory systems, distributed systems, and medical AI. Linked names under People open that member's homepage.</p></div>
+  <div class="head"><h2>Publications</h2><p class="lede">Peer-reviewed publications, book chapters and patents from the lab and its members, spanning quantum-secure communication, cache and memory systems, and medical AI. Linked names under People open that member's homepage.</p></div>
   <div class="filt" role="group" aria-label="Filter publications" id="filt"></div>
   <ul class="pubs" id="pubs"></ul>
 </div></section>
@@ -223,15 +225,14 @@ const glyph={
  i:`<circle cx="10" cy="14" r="4" ${st}/><circle cx="10" cy="34" r="4" ${st}/><circle cx="38" cy="24" r="4.5" fill="currentColor"/><circle cx="24" cy="10" r="3.5" ${st}/><circle cx="24" cy="24" r="3.5" ${st}/><circle cx="24" cy="38" r="3.5" ${st}/><path d="M14 14 L20.5 10.5 M14 14 L20.5 23 M14 34 L20.5 25 M14 34 L20.5 37.5 M27.5 10 L33.8 22 M27.5 24 L33.5 24 M27.5 38 L33.8 26" stroke="currentColor" stroke-width="1.6"/>`
 };
 const areas=[
- {g:'a',t:'Computer architecture',d:'Processor, cache and memory design for emerging workloads.',th:[
+ {g:'a',t:'Systems and parallel architecture',d:'Processor, cache, memory and parallel system design for emerging workloads.',th:[
   {t:'Cache replacement and memory hierarchy',d:'Weighted victim-cache and last-level cache replacement policies, and size-aware enhancements to SIEVE eviction.',r:'IEEE HiPCW 2024 · ICCCNT 2025 · HiPC SRS 2026'}]},
- {g:'p',t:'Parallel and distributed systems',d:'Scalable, observable and dependable systems across HPC, edge and cloud.',th:[
-  {t:'Observability for quantum-secure V2X',d:'Cross-layer, multi-telemetry observability and self-healing across edge and cloud.',r:'IEEE IPDPSW 2026 · IEEE HiPC 2026'},
-  {t:'Ledger-based intelligent transport',d:'Automated toll collection using a directed acyclic graph based ledger.',r:'Indian patent application, 2026'}]},
- {g:'q',t:'Quantum computing',d:'Quantum communication, quantum-secure networks and the simulation of quantum circuits.',th:[
+ {g:'q',t:'Quantum computing and communication',d:'Quantum-secure communication and networks, their observability, and the simulation of quantum circuits.',th:[
   {t:'Quantum-safe vehicular communication',d:'Secure vehicle-to-everything communication built on controlled alternate quantum walks.',r:'Quantum Information Processing, 2026'},
+  {t:'Observability for quantum-secure V2X',d:'Cross-layer, multi-telemetry observability and self-healing across edge and cloud.',r:'IEEE IPDPSW 2026 · IEEE HiPC 2026'},
   {t:'Scalable quantum simulation',d:'OpenMP acceleration of noise-error calculation in hardware-efficient ansatz circuits.',r:'SCI 2025'},
-  {t:'Quantum key distribution',d:'Principles and practice of QKD and secure communication in the quantum era.',r:'CRC Press chapter, 2025'}]},
+  {t:'Quantum key distribution',d:'Principles and practice of QKD and secure communication in the quantum era.',r:'CRC Press chapter, 2025'},
+  {t:'Ledger-based intelligent transport',d:'Automated toll collection using a directed acyclic graph based ledger.',r:'Indian patent application, 2026'}]},
  {g:'i',t:'AI and LLM systems',d:'Efficient and trustworthy AI, from serving large language models to checking what models rely on.',th:[
   {t:'Efficient LLM inference',d:'Fast, efficient large language model inference on parallel and high-performance hardware.',r:'Ongoing work'},
   {t:'Trustworthy medical AI',d:'Checking whether multi-image medical vision-language models ground answers in the right visual evidence.',r:'MICCAI 2026'}]}
